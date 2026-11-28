@@ -88,9 +88,20 @@ export function HomeFortuneCard() {
       </div>
 
       {loading ? (
-        <div className="home-fortune-loading">
-          <div className="home-fortune-meter home-fortune-meter-skeleton" />
-          <p className="mt-3 text-xs font-bold text-[var(--ink-muted)]">饭神摇签中…</p>
+        <div className="home-fortune-loading" aria-busy="true">
+          <div className="home-fortune-score-row">
+            <div className="h-11 w-12 shrink-0 animate-pulse border-2 border-[var(--ink)] bg-[var(--surface-muted)]" />
+            <div className="min-w-0 flex-1 space-y-2">
+              <div className="h-2.5 w-16 animate-pulse bg-[var(--surface-muted)]" />
+              <div className="home-fortune-meter home-fortune-meter-skeleton" />
+              <div className="h-3.5 w-4/5 animate-pulse bg-[var(--surface-muted)]" />
+            </div>
+          </div>
+          <div className="home-fortune-lines space-y-2">
+            <div className="h-3.5 w-11/12 animate-pulse bg-[var(--surface-muted)]" />
+            <div className="h-3.5 w-3/4 animate-pulse bg-[var(--surface-muted)]" />
+          </div>
+          <p className="mt-2 text-xs font-bold text-[var(--ink-muted)]">饭神摇签中…</p>
         </div>
       ) : fortune ? (
         <>

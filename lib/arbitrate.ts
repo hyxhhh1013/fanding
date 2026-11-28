@@ -110,12 +110,17 @@ export function buildReason(
   round: 1 | 2 | "fallback",
   usedFallback: boolean,
 ): string {
+  const solo = prefs.length === 1;
   if (usedFallback) {
-    return "既然你们这么挑，饭神只能上惩罚餐了。";
+    return solo
+      ? "条件太严苛了，饭神只能祭出兜底餐了。"
+      : "既然你们这么挑，饭神只能上惩罚餐了。";
   }
   if (round === 2) return "饭神已阅读否决意见，换了一家。";
   const budgets = new Set(prefs.map((p) => p.budget));
-  if (budgets.size === 1) return "你们钱包达成罕见共识。";
+  if (budgets.size === 1) {
+    return solo ? "精准命中你的预算和口味偏好。" : "你们钱包达成罕见共识。";
+  }
   return "距离、预算、黑名单综合研判。";
 }
 

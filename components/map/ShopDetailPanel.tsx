@@ -10,13 +10,16 @@ import {
   shopTags,
 } from "@/lib/shop-display";
 import { PLACEHOLDER_IMAGE, shopImageUrl } from "@/lib/shop-images";
+import { shopMascot } from "@/lib/mascots";
 import type { ShopWithMap } from "@/lib/shop-locations";
 
 export function ShopDetailPanel({
   shop,
+  totalCount,
   onClose,
 }: {
   shop: ShopWithMap | null;
+  totalCount?: number;
   onClose: () => void;
 }) {
   if (!shop) {
@@ -26,7 +29,7 @@ export function ShopDetailPanel({
           点击地图上的点，或从列表选一家店
         </p>
         <p className="mt-2 text-xs text-[var(--ink-secondary)]">
-          94 家农大周边真店 · 支持按预算/距离/口味筛选
+          {totalCount ?? 93} 家农大周边真店 · 支持按预算/距离/口味筛选
         </p>
       </div>
     );
@@ -43,9 +46,11 @@ function ShopDetailContent({
   onClose: () => void;
 }) {
   const [imgSrc, setImgSrc] = useState(() => shopImageUrl(shop));
+  const [imgFail, setImgFail] = useState(false);
 
   useEffect(() => {
     setImgSrc(shopImageUrl(shop));
+    setImgFail(false);
   }, [shop.id]);
 
   return (
@@ -54,12 +59,26 @@ function ShopDetailContent({
         ×
       </button>
       <div className="map-detail-image-wrap">
-        <img
-          src={imgSrc}
-          alt={shop.name}
-          className="map-detail-image"
-          onError={() => setImgSrc(PLACEHOLDER_IMAGE)}
-        />
+        {shop.image_url && !imgFail ? (
+          <img
+            src={imgSrc}
+            alt={shop.name}
+            className="map-detail-image"
+            onError={() => {
+              setImgFail(true);
+              setImgSrc(PLACEHOLDER_IMAGE);
+            }}
+          />
+        ) : (
+          <div className="map-detail-mascot-wrap">
+            <span className="text-5xl" aria-hidden>
+              {shopMascot(shop)}
+            </span>
+            <span className="mt-2 border-2 border-[var(--ink)] bg-[var(--gold)] px-2 py-0.5 text-[11px] font-black text-[var(--ink)]">
+              {PRICE_LABEL[shop.price_band]} · 步行 {shop.walk_minutes} 分钟
+            </span>
+          </div>
+        )}
       </div>
       <h2 className="map-detail-title">{shop.name}</h2>
       <p className="map-detail-meta">{shopSummary(shop)}</p>

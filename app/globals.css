@@ -443,9 +443,19 @@ body {
 }
 
 .flip-reveal-sr {
-  box-shadow:
-    var(--shadow-brutal),
-    0 0 0 3px var(--gold);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-brutal);
+}
+
+.flip-reveal-sr::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: var(--gold);
+  border-bottom: 2px solid var(--ink);
+  pointer-events: none;
+  z-index: 3;
 }
 
 .flip-reveal-fallback {
@@ -456,7 +466,10 @@ body {
   position: relative;
   aspect-ratio: 16 / 9;
   border-bottom: var(--border-thick);
-  background: var(--paper);
+  background:
+    radial-gradient(circle, rgb(9 9 11 / 0.08) 1px, transparent 1px),
+    #fff7eb;
+  background-size: 14px 14px;
   overflow: hidden;
 }
 
@@ -468,11 +481,29 @@ body {
 
 .flip-reveal-fallback-art {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.75rem;
   width: 100%;
   height: 100%;
-  font-size: 4rem;
+  padding: 2.25rem 1rem 1.25rem;
+}
+
+.flip-reveal-mascot {
+  font-size: 4.5rem;
+  line-height: 1;
+  filter: drop-shadow(3px 3px 0 rgb(9 9 11 / 0.18));
+}
+
+.flip-reveal-walk-pill {
+  border: 2px solid var(--ink);
+  background: var(--gold);
+  padding: 0.2rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .flip-reveal-rarity {
@@ -892,21 +923,22 @@ body {
   }
 
   .room-page-main-reveal .room-room-card .card-header {
-    padding-bottom: 0.35rem;
+    border-bottom: none;
+    padding-bottom: 0.65rem;
   }
 
   .room-page-main-reveal .room-room-card .card-header h2 {
     font-size: 1rem;
   }
 
+  .room-page-main-reveal .room-room-card .font-mono.text-2xl,
   .room-page-main-reveal .room-room-card .font-mono.text-3xl {
-    font-size: 1.5rem !important;
+    font-size: 1.4rem !important;
     margin-top: 0.15rem !important;
   }
 
   .room-page-main-reveal .room-room-card > div:last-child {
-    padding-top: 0.5rem;
-    padding-bottom: 0.65rem;
+    display: none;
   }
 
   .room-page-main-reveal .room-room-card button,
@@ -987,10 +1019,16 @@ body {
 }
 
 .home-zone-tags {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.home-zone-tags .zone-tag {
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  gap: 0.4rem;
 }
 
 .home-zone-placeholder {
@@ -1827,14 +1865,19 @@ body {
 }
 
 .map-top-filters {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.4rem;
   margin-top: 0.45rem;
 }
 
+.map-top-filters .map-search {
+  grid-column: 1 / -1;
+}
+
 @media (min-width: 640px) {
   .map-top-filters {
+    display: flex;
     flex-direction: row;
     align-items: center;
   }
@@ -1977,31 +2020,32 @@ body {
 }
 
 .map-main {
-  min-height: 420px;
   border: var(--border-thick);
-  background: var(--surface);
+  background: #f4f0e6;
   box-shadow: var(--shadow-brutal-lg);
 }
 
 .map-main-list {
-  min-height: 480px;
+  min-height: 360px;
   max-height: 620px;
   overflow: auto;
+  background: var(--surface);
 }
 
 /* ── 地图组件 — 粗野主义增强版 ── */
 .map-frame {
   position: relative;
-  height: 100%;
-  min-height: 420px;
-  border: var(--border-thick);
-  box-shadow: inset 0 0 0 1px var(--ink);
-  background: var(--bg);
+  width: 100%;
+  aspect-ratio: 1000 / 680;
+  border: none;
+  background: #f4f0e6;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 1024px) {
   .map-frame {
-    min-height: 520px;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 0;
   }
 }
 
@@ -2338,8 +2382,27 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.375rem;
-  max-height: 280px;
-  overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+  .map-hot-list {
+    overflow-y: auto;
+  }
+}
+
+.map-detail-mascot-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 8.5rem;
+  background:
+    radial-gradient(circle, rgb(9 9 11 / 0.08) 1px, transparent 1px),
+    #fff7eb;
+  background-size: 14px 14px;
+  padding: 1rem;
 }
 
 .map-hot-item {
@@ -2857,13 +2920,14 @@ body {
 }
 
 .home-stack {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
 }
 
 .home-play-panel {
+  order: -1;
   border: var(--border-thick);
   background: var(--surface);
   box-shadow: var(--shadow-brutal-lg);
@@ -3272,6 +3336,9 @@ body {
 }
 
 .lobby-mini-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   border: 2px solid var(--ink);
   background: var(--surface-muted);
   padding: 0.5rem;
@@ -3809,10 +3876,18 @@ body {
   }
 
   .home-layout-ready .home-zone-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
     gap: 0.45rem;
   }
 
+  .home-layout-ready .home-zone-placeholder {
+    text-align: left;
+  }
+
   .home-layout-ready .zone-tag {
+    min-height: auto;
     padding: 0.4rem 0.9rem;
     font-size: 0.9375rem;
   }
@@ -3844,6 +3919,7 @@ body {
   }
 
   .home-layout-ready .home-play-panel {
+    order: 0;
     padding: 0.7rem;
   }
 

@@ -157,7 +157,7 @@
     "name": "细刚粉面馆",
     "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
     "tags": ["fen", "noodles"], "walk_minutes": 7,
-    "image_url": "https://p0.meituan.net/dpmerchantalbum/example_xigang.jpg",
+    "image_url": null,
     "is_punishment_fallback": false, "weight": 1.6,
     "note": "★农大粉王！22年老店，肉饼蒸蛋粉必点，只营业到12:30，滨河小区49栋。照片可在大众点评搜「细刚粉面馆」"
   },
@@ -409,7 +409,7 @@
     "name": "壹双好手口味饭店",
     "price_band": "high", "spicy_level": 2, "distance_tier": "dongmen",
     "tags": ["rice", "hotpot"], "walk_minutes": 12,
-    "image_url": "https://p0.meituan.net/dpmerchantalbum/example_yishuang.jpg",
+    "image_url": null,
     "is_punishment_fallback": false, "weight": 1.3,
     "note": "★农大热门榜第1！远大二路734号，爆炒田鸡、炒捆鸡、砂锅虎皮凤爪，人均¥71，免费芝麻豆子茶。照片在大众点评搜「壹双好手」"
   },

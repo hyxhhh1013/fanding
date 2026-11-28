@@ -74,7 +74,7 @@ export function FlipRevealCard({
         {rarity === "SR" && !fallback ? <SRParticles /> : null}
 
         <div className="flip-reveal-media">
-          {!imgFail ? (
+          {shop.image_url && !imgFail ? (
             <img
               src={src}
               alt={shop.name}
@@ -83,7 +83,12 @@ export function FlipRevealCard({
             />
           ) : (
             <div className="flip-reveal-fallback-art">
-              <span>{shopMascot(shop)}</span>
+              <span className="flip-reveal-mascot" aria-hidden>
+                {shopMascot(shop)}
+              </span>
+              <span className="flip-reveal-walk-pill">
+                步行约 {shop.walk_minutes} 分钟
+              </span>
             </div>
           )}
           <span className={`flip-reveal-rarity ${style.className}`}>{style.label}</span>

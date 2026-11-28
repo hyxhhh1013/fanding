@@ -118,7 +118,7 @@ export function HomeClient() {
                     <p className="home-tagline">{TAGLINE}</p>
 
                     {/* 新增：拖拉机机型参数小组件 */}
-                    <div className="home-spec-box mx-auto mt-4 max-w-xs border-2 border-[var(--ink)] bg-[var(--surface-muted)] p-2 text-left shadow-[2px_2px_0px_#09090B]">
+                    <div className="home-spec-box mx-auto lg:mx-0 mt-4 max-w-xs border-2 border-[var(--ink)] bg-[var(--surface-muted)] p-2 text-left shadow-[2px_2px_0px_#09090B]">
                       <div className="flex justify-between border-b-2 border-dashed border-[var(--ink-muted)] pb-1 mb-1 text-xs font-black uppercase text-[var(--ink-secondary)]">
                         <span>MODEL: DF-75</span>
                         <span>ENGINE: SINGLE-CYL</span>

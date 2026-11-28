@@ -64,6 +64,10 @@ export function CampusMap({
         {/* 区域底色 + 标签 */}
         {(Object.keys(zones) as (keyof typeof zones)[]).map((key) => {
           const z = zones[key];
+          const badgeW = z.label.length * 14 + 18;
+          // 东门/北门标签靠右上角，避免与「东侧·远走」左上角标签碰撞
+          const badgeX =
+            key === "dongmen" ? z.rect.x + z.rect.w - badgeW - 8 : z.rect.x + 8;
           return (
             <g key={key}>
               {/* 区域底色 */}
@@ -89,9 +93,9 @@ export function CampusMap({
               />
               {/* 区域标签横幅 */}
               <rect
-                x={z.rect.x + 8}
+                x={badgeX}
                 y={z.rect.y - 1}
-                width={z.label.length * 14 + 16}
+                width={badgeW}
                 height={26}
                 fill={ZONE_BORDER[key]}
                 stroke="#09090B"
@@ -99,8 +103,9 @@ export function CampusMap({
                 rx="0"
               />
               <text
-                x={z.rect.x + 18}
-                y={z.rect.y + 18}
+                x={badgeX + badgeW / 2}
+                y={z.rect.y + 17}
+                textAnchor="middle"
                 fill="#FFCC00"
                 fontSize="12"
                 fontWeight="900"
@@ -125,12 +130,20 @@ export function CampusMap({
           {/* 长农路 — 北门外东西向 */}
           <line x1="350" y1="155" x2="900" y2="155" />
         </g>
-        <g stroke="#09090B" strokeWidth="1.5" strokeLinecap="round">
-          <text x="508" y="358" fill="#807A70" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">农大路</text>
-          <text x="118" y="372" fill="#807A70" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">神农路</text>
-          <text x="865" y="105" fill="#807A70" fontSize="9" fontWeight="700" fontFamily="system-ui, sans-serif">远大二路</text>
-          <text x="345" y="660" fill="#807A70" fontSize="8" fontWeight="700" fontFamily="system-ui, sans-serif">红旗路</text>
-          <text x="750" y="152" fill="#807A70" fontSize="8" fontWeight="700" fontFamily="system-ui, sans-serif">长农路</text>
+        <g
+          fill="#6B655C"
+          stroke="#F4F0E6"
+          strokeWidth="3.5"
+          paintOrder="stroke"
+          fontSize="12"
+          fontWeight="800"
+          fontFamily="system-ui, sans-serif"
+        >
+          <text x="510" y="366">农大路</text>
+          <text x="114" y="372">神农路</text>
+          <text x="860" y="102">远大二路</text>
+          <text x="348" y="654">红旗路</text>
+          <text x="745" y="149">长农路</text>
         </g>
 
         {/* 校内道路示意 */}
@@ -144,12 +157,10 @@ export function CampusMap({
           <line x1="380" y1="200" x2="380" y2="500" />
         </g>
 
-        {/* 农大校徽标记 */}
-        <g transform="translate(330, 420)">
-          <rect x="-32" y="-18" width="64" height="28" fill="#A3262A" stroke="#09090B" strokeWidth="3" rx="0" />
-          <text y="2" textAnchor="middle" fill="#FFCC00" fontSize="12" fontWeight="900" fontFamily="system-ui, sans-serif">农 大</text>
-          <line x1="0" y1="12" x2="0" y2="22" stroke="#A3262A" strokeWidth="2" />
-          <circle cx="0" cy="27" r="3" fill="#A3262A" stroke="#09090B" strokeWidth="1.5" />
+        {/* 农大校徽标记（放在点位下方，避免遮挡周边门店） */}
+        <g transform="translate(305, 480)" opacity="0.92">
+          <rect x="-30" y="-16" width="60" height="24" fill="#A3262A" stroke="#09090B" strokeWidth="2.5" rx="0" />
+          <text y="1" textAnchor="middle" fill="#FFCC00" fontSize="11" fontWeight="900" fontFamily="system-ui, sans-serif">农 大</text>
         </g>
 
         {/* 店铺点位 */}
@@ -226,35 +237,52 @@ export function CampusMap({
                   <line x1="0" y1="5" x2="0" y2="16" stroke="#09090B" strokeWidth="2" />
                 </>
               ) : null}
-
-              {/* 店铺名标签（选中时显示） */}
-              {active ? (
-                <g>
-                  <rect
-                    x={-Math.min(shop.name.length * 7, 80) / 2}
-                    y={-38}
-                    width={Math.min(shop.name.length * 7, 80)}
-                    height={20}
-                    fill="#FFCC00"
-                    stroke="#09090B"
-                    strokeWidth="2.5"
-                    rx="0"
-                  />
-                  <text
-                    y={-24}
-                    textAnchor="middle"
-                    fill="#09090B"
-                    fontSize="10"
-                    fontWeight="900"
-                    fontFamily="system-ui, sans-serif"
-                  >
-                    {shop.name.length > 10 ? `${shop.name.slice(0, 9)}…` : shop.name}
-                  </text>
-                </g>
-              ) : null}
             </g>
           );
         })}
+
+        {/* 选中店铺名标签（置顶渲染，避免被其他圆点遮挡，并做边界防裁切） */}
+        {(() => {
+          const activeShop = shops.find(
+            (s) => s.id === selectedId || s.id === highlightId,
+          );
+          if (!activeShop) return null;
+          const label =
+            activeShop.name.length > 12
+              ? `${activeShop.name.slice(0, 11)}…`
+              : activeShop.name;
+          const boxW = Math.max(label.length * 12 + 20, 84);
+          const boxH = 24;
+          const rawX = activeShop.map.x - boxW / 2;
+          const clampedX = Math.max(10, Math.min(1000 - boxW - 10, rawX));
+          const placeBelow = activeShop.map.y < 60;
+          const boxY = placeBelow ? activeShop.map.y + 18 : activeShop.map.y - 42;
+          return (
+            <g pointerEvents="none">
+              <rect
+                x={clampedX}
+                y={boxY}
+                width={boxW}
+                height={boxH}
+                fill="#FFCC00"
+                stroke="#09090B"
+                strokeWidth="2.5"
+                rx="0"
+              />
+              <text
+                x={clampedX + boxW / 2}
+                y={boxY + 16}
+                textAnchor="middle"
+                fill="#09090B"
+                fontSize="11"
+                fontWeight="900"
+                fontFamily="system-ui, sans-serif"
+              >
+                {label}
+              </text>
+            </g>
+          );
+        })()}
 
         {/* 指北针 */}
         <g transform="translate(940, 620)">

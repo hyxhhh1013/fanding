@@ -377,11 +377,11 @@ export function RoomClient({
 
       <Card
         className="room-room-card"
-        title={room.max_players > 1 ? "组队饭局" : `房间 ${room.code}`}
+        title={room.max_players > 1 ? "组队饭局" : "单人试玩"}
         subtitle={roomCardSubtitle}
         headerExtra={
           room.max_players === 1 ? (
-            <p className="mt-2 font-mono text-3xl font-bold tracking-[0.2em] text-[var(--accent)]">
+            <p className="mt-1.5 font-mono text-2xl font-bold tracking-[0.2em] text-[var(--accent)]">
               {room.code}
             </p>
           ) : null
@@ -492,13 +492,15 @@ export function RoomClient({
           </div>
         ) : (
           <>
-            <button
-              type="button"
-              onClick={handleShareCopy}
-              className="mb-4 w-full text-center text-xs font-medium text-[var(--accent)]"
-            >
-              复制链接 · 发给室友
-            </button>
+            {room.max_players > 1 ? (
+              <button
+                type="button"
+                onClick={handleShareCopy}
+                className="mb-4 w-full text-center text-xs font-medium text-[var(--accent)]"
+              >
+                {copied ? "已复制 ✓" : "复制链接 · 发给室友"}
+              </button>
+            ) : null}
 
             <div className="space-y-2">
               {room.players.map((p, idx) => (

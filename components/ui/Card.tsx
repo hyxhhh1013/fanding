@@ -20,7 +20,7 @@ export function Card({
           {subtitle ? (
             <p className="text-xs font-black uppercase text-[var(--ink-secondary)]">{subtitle}</p>
           ) : null}
-          <h2 className="text-xl font-black uppercase text-[var(--ink)] tracking-tight drop-shadow-[2px_2px_0px_#FFF]">{title}</h2>
+          <h2 className="text-xl font-black uppercase text-[var(--ink)] tracking-tight">{title}</h2>
           {headerExtra}
         </div>
       ) : null}

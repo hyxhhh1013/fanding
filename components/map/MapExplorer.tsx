@@ -39,7 +39,15 @@ export function MapExplorer() {
 
   useEffect(() => {
     fetchShops()
-      .then((raw) => setShops(enrichShopsForMap(raw)))
+      .then((raw) => {
+        const enriched = enrichShopsForMap(raw);
+        setShops(enriched);
+        // 桌面端默认自动选中榜一，消除右侧详情面板大块空白
+        if (typeof window !== "undefined" && window.innerWidth >= 1024 && enriched.length > 0) {
+          const top1 = getHotRank(enriched, 1)[0];
+          if (top1) setSelectedId((prev) => prev ?? top1.shop.id);
+        }
+      })
       .catch((e) => setError(e instanceof Error ? e.message : "加载失败"))
       .finally(() => setLoading(false));
   }, []);
@@ -194,7 +202,11 @@ export function MapExplorer() {
         <aside className="map-sidebar-stack">
           <HotTop10Panel selectedShopId={selectedId} onSelectShop={handleHotSelect} />
           <div className="map-sidebar">
-            <ShopDetailPanel shop={selected} onClose={() => setSelectedId(null)} />
+            <ShopDetailPanel
+              shop={selected}
+              totalCount={shops.length || undefined}
+              onClose={() => setSelectedId(null)}
+            />
           </div>
         </aside>
       </div>

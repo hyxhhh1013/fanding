@@ -72,15 +72,14 @@ export function HotTop10Panel({
                   ) : null}
                 </span>
                 <span className="map-hot-meta">
-                  {entry.avg_rating}分
+                  {entry.avg_rating > 0 ? `${entry.avg_rating}分 · ` : ""}
                   {entry.user_review_count > 0
-                    ? ` · ${entry.user_review_count}条点评`
+                    ? `${entry.user_review_count}条点评 · `
                     : entry.scraped_rating != null
-                      ? " · 平台收录"
+                      ? "平台收录 · "
                       : ""}
-                  {entry.visit_count > 0 ? ` · ${entry.visit_count}次出发` : ""}
-                  {" · 热度 "}
-                  {entry.score}
+                  {entry.visit_count > 0 ? `${entry.visit_count}次出发 · ` : ""}
+                  热度 {entry.score}
                 </span>
               </button>
             </li>

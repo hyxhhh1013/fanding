@@ -46,7 +46,13 @@ function OptionGridSingle<T extends string>({
           >
             <div className="font-black uppercase">{opt.label}</div>
             {opt.desc ? (
-              <div className="mt-1 text-xs font-medium opacity-70">{opt.desc}</div>
+              <div
+                className={`mt-1 text-xs font-medium ${
+                  selected ? "text-white/90" : "text-[var(--ink-muted)]"
+                }`}
+              >
+                {opt.desc}
+              </div>
             ) : null}
           </button>
         );
@@ -84,7 +90,13 @@ function OptionGridMulti<T extends string>({
           >
             <div className="font-black uppercase">{opt.label}</div>
             {opt.desc ? (
-              <div className="mt-1 text-xs font-medium opacity-70">{opt.desc}</div>
+              <div
+                className={`mt-1 text-xs font-medium ${
+                  selected ? "text-white/90" : "text-[var(--ink-muted)]"
+                }`}
+              >
+                {opt.desc}
+              </div>
             ) : null}
           </button>
         );

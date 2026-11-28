@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { MapExplorer } from "@/components/map/MapExplorer";
 
 export const metadata = {
-  title: "吃喝地图 · 饭定了",
+  title: "吃喝地图",
   description: "湖南农业大学周边店池地图 — 浏览、筛选、饭神探店",
 };
 
