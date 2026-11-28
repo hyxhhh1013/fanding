@@ -1,4 +1,5 @@
 import { apiError, apiOk, parseJson } from "@/lib/api";
+import { prewarmRevealInsight } from "@/lib/llm/insight";
 import { store } from "@/lib/store";
 import { toPublicRoom } from "@/lib/serialize";
 
@@ -11,6 +12,7 @@ export async function POST(request: Request, { params }: Params) {
 
   try {
     const room = store.reveal(code, body.player_id);
+    prewarmRevealInsight(room);
     return apiOk({
       room: toPublicRoom(room),
       reveal: room.last_reveal,

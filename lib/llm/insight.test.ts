@@ -1,6 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import * as deepseek from "./deepseek";
 import {
   buildFallbackInsight,
+  clearInsightCacheForTest,
+  getRevealInsight,
   parseInsightJson,
 } from "./insight";
 
@@ -68,7 +71,7 @@ describe("buildFallbackInsight", () => {
           submitted_at: "",
         },
       },
-    } as import("../types").Room;
+    } as unknown as import("../types").Room;
 
     const reveal = {
       shop: {
@@ -94,5 +97,80 @@ describe("buildFallbackInsight", () => {
     expect(insight.source).toBe("fallback");
     expect(insight.verdict.length).toBeGreaterThan(0);
     expect(insight.tradeoffs.length).toBeGreaterThan(0);
+  });
+});
+
+describe("getRevealInsight singleflight", () => {
+  beforeEach(() => {
+    clearInsightCacheForTest();
+    vi.restoreAllMocks();
+  });
+
+  it("deduplicates concurrent requests for the same room reveal", async () => {
+    const spy = vi.spyOn(deepseek, "chatCompletion").mockImplementation(async () => {
+      await new Promise((r) => setTimeout(r, 25));
+      return JSON.stringify({
+        verdict: "全员一致通过。",
+        tradeoffs: ["无明显分歧"],
+        tips: ["趁热去吃"],
+      });
+    });
+
+    const room = {
+      code: "SYNC",
+      players: [
+        {
+          id: "p1",
+          nickname: "阿农",
+          avatar: "🍜",
+          role: "captain" as const,
+          is_host: true,
+          veto_used: false,
+          confirmed: false,
+          joined_at: "",
+          room_id: "r1",
+        },
+      ],
+      preferences: {
+        p1: {
+          player_id: "p1",
+          budget: "mid" as const,
+          spicy: "1" as const,
+          distance: "dongmen" as const,
+          blacklist: [],
+          submitted_at: "",
+        },
+      },
+      last_reveal: {
+        shop: {
+          id: "s1",
+          name: "测试店",
+          price_band: "mid" as const,
+          spicy_level: 1 as const,
+          distance_tier: "dongmen" as const,
+          tags: ["rice"],
+          walk_minutes: 8,
+          image_url: null,
+          is_punishment_fallback: false,
+          weight: 1,
+        },
+        score: 88,
+        rarity: "SR" as const,
+        top3: [],
+        reason: "",
+        round: 1 as const,
+      },
+    } as unknown as import("../types").Room;
+
+    const results = await Promise.all([
+      getRevealInsight(room),
+      getRevealInsight(room),
+      getRevealInsight(room),
+      getRevealInsight(room),
+    ]);
+
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(results.every((r) => r.source === "deepseek")).toBe(true);
+    expect(results[0]?.verdict).toBe("全员一致通过。");
   });
 });

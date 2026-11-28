@@ -65,7 +65,7 @@ describe("resolveEffectivePlayerId", () => {
           id: "guest-2",
           nickname: "胖虎",
           avatar: "🍖",
-          role: "driver",
+          role: "peacemaker",
           is_host: false,
           veto_used: false,
           confirmed: false,

@@ -1,11 +1,19 @@
 import { apiError, apiOk, parseJson } from "@/lib/api";
 import { requireUserId, userIdApiError } from "@/lib/api-user";
+import { enforceRateLimit } from "@/lib/rate-limit";
 import { getShopById } from "@/lib/shops";
 import { ugcStore } from "@/lib/ugc-store";
 
 type Params = { params: Promise<{ id: string }> };
 
 export async function POST(request: Request, { params }: Params) {
+  const limited = enforceRateLimit(request, {
+    scope: "ugc:review",
+    limit: 20,
+    windowMs: 60_000,
+  });
+  if (limited) return limited;
+
   const { id } = await params;
   if (!getShopById(id)) return apiError("店铺不存在", 404);
 

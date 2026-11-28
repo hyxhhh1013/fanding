@@ -26,6 +26,8 @@ function twoHoursFromNow(): string {
   return new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString();
 }
 
+const MAX_ACTIVE_ROOMS = 2_000;
+
 class GameStore {
   private roomsByCode = new Map<string, Room>();
   private roomsById = new Map<string, Room>();
@@ -39,6 +41,11 @@ class GameStore {
       throw new Error("人数只能是 1、2、3 或 4");
     }
     if (!input.nickname.trim()) throw new Error("昵称不能为空");
+
+    this.purgeExpired();
+    if (this.roomsByCode.size >= MAX_ACTIVE_ROOMS) {
+      throw new Error("当前活跃房间已满，请稍后再试");
+    }
 
     let code = generateRoomCode();
     while (this.roomsByCode.has(code)) code = generateRoomCode();

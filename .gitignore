@@ -13,6 +13,7 @@
 # Release / deploy artifacts
 /deploy-pkg-fan/
 *.tar.gz
+/data/.ugc-runtime.json*
 
 # Environment variables (never commit secrets)
 .env

@@ -10,19 +10,74 @@ const MOOD_LABEL: Record<FortuneMood, string> = {
   luck: "听天由命",
 };
 
-const globalCache = globalThis as unknown as {
-  fortuneCache?: Map<string, DailyFortune>;
-};
-
-function cache(): Map<string, DailyFortune> {
-  if (!globalCache.fortuneCache) globalCache.fortuneCache = new Map();
-  return globalCache.fortuneCache;
+interface CacheEntry {
+  value: DailyFortune;
+  expiresAt: number;
 }
 
-export function fortuneDayKey(): string {
+const MAX_FORTUNE_CACHE = 32;
+const SUCCESS_TTL_MS = 24 * 60 * 60 * 1_000;
+const FALLBACK_TTL_MS = 30_000;
+
+const globalCache = globalThis as unknown as {
+  fortuneCacheV2?: Map<string, CacheEntry>;
+  fortuneInFlight?: Map<string, Promise<DailyFortune>>;
+};
+
+function cache(): Map<string, CacheEntry> {
+  if (!globalCache.fortuneCacheV2) globalCache.fortuneCacheV2 = new Map();
+  return globalCache.fortuneCacheV2;
+}
+
+function inFlight(): Map<string, Promise<DailyFortune>> {
+  if (!globalCache.fortuneInFlight) globalCache.fortuneInFlight = new Map();
+  return globalCache.fortuneInFlight;
+}
+
+function setBoundedCache(key: string, value: DailyFortune, ttlMs: number): void {
+  const map = cache();
+  const now = Date.now();
+  if (map.has(key)) map.delete(key);
+  if (map.size >= MAX_FORTUNE_CACHE) {
+    for (const [k, entry] of map) {
+      if (entry.expiresAt <= now) map.delete(k);
+    }
+    while (map.size >= MAX_FORTUNE_CACHE) {
+      const oldest = map.keys().next().value;
+      if (oldest === undefined) break;
+      map.delete(oldest);
+    }
+  }
+  map.set(key, { value, expiresAt: now + ttlMs });
+}
+
+function getCached(key: string): DailyFortune | null {
+  const map = cache();
+  const entry = map.get(key);
+  if (!entry) return null;
+  if (entry.expiresAt <= Date.now()) {
+    map.delete(key);
+    return null;
+  }
+  return entry.value;
+}
+
+export function fortuneDayKey(date: Date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Shanghai" }).format(
-    new Date(),
+    date,
   );
+}
+
+/** 固定按北京时间取小时 (0-23)，避免 UTC 服务器上夜宵/午饭文案错乱 */
+export function shanghaiHour(date: Date = new Date()): number {
+  const formatted = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Shanghai",
+    hour: "numeric",
+    hour12: false,
+  }).format(date);
+  const parsed = Number.parseInt(formatted, 10);
+  if (!Number.isFinite(parsed)) return 12;
+  return parsed === 24 ? 0 : parsed;
 }
 
 export function fortuneCacheKey(day: string, mood: FortuneMood): string {
@@ -55,8 +110,11 @@ export function parseFortuneJson(raw: string): DailyFortune | null {
   }
 }
 
-export function buildFallbackFortune(mood: FortuneMood): DailyFortune {
-  const hour = new Date().getHours();
+export function buildFallbackFortune(
+  mood: FortuneMood,
+  date: Date = new Date(),
+): DailyFortune {
+  const hour = shanghaiHour(date);
   const isLate = hour >= 20 || hour < 5;
   const almanac = buildAlmanac({
     budget: mood === "save" ? "low" : mood === "hungry" ? "mid" : undefined,
@@ -100,8 +158,8 @@ function buildFortunePrompt(mood: FortuneMood): string {
     (h) => `${h.shop.name}（${h.shop.distance_tier}）`,
   );
   const now = new Date();
-  const hour = now.getHours();
-  const day = fortuneDayKey();
+  const hour = shanghaiHour(now);
+  const day = fortuneDayKey(now);
   const weekday = new Intl.DateTimeFormat("zh-CN", {
     timeZone: "Asia/Shanghai",
     weekday: "long",
@@ -132,44 +190,57 @@ export async function getDailyFortune(
   options?: { refresh?: boolean },
 ): Promise<DailyFortune> {
   const day = fortuneDayKey();
-  const key = options?.refresh
-    ? `${fortuneCacheKey(day, mood)}:r${Date.now()}`
-    : fortuneCacheKey(day, mood);
+  const stableKey = fortuneCacheKey(day, mood);
 
   if (!options?.refresh) {
-    const stableKey = fortuneCacheKey(day, mood);
-    const hit = cache().get(stableKey);
+    const hit = getCached(stableKey);
     if (hit) return hit;
+
+    const existing = inFlight().get(stableKey);
+    if (existing) return existing;
   }
 
   const fallback = buildFallbackFortune(mood);
 
-  try {
-    const raw = await chatCompletion(
-      [
-        { role: "system", content: FORTUNE_SYSTEM },
-        { role: "user", content: buildFortunePrompt(mood) },
-      ],
-      { maxTokens: 280, temperature: 0.85 },
-    );
-    const parsed = parseFortuneJson(raw);
-    const fortune = parsed ?? fallback;
-    cache().set(fortuneCacheKey(day, mood), fortune);
-    if (options?.refresh) cache().set(key, fortune);
-    return fortune;
-  } catch (err) {
-    const failed = {
-      ...fallback,
-      vibe:
-        err instanceof Error && err.message.includes("未配置")
-          ? "DeepSeek 未配置，请在 .env.local 填 API Key。"
-          : fallback.vibe,
-    };
-    if (!options?.refresh) {
-      cache().set(fortuneCacheKey(day, mood), failed);
+  const task = (async (): Promise<DailyFortune> => {
+    try {
+      const raw = await chatCompletion(
+        [
+          { role: "system", content: FORTUNE_SYSTEM },
+          { role: "user", content: buildFortunePrompt(mood) },
+        ],
+        { maxTokens: 280, temperature: 0.85 },
+      );
+      const parsed = parseFortuneJson(raw);
+      if (parsed) {
+        setBoundedCache(stableKey, parsed, SUCCESS_TTL_MS);
+        return parsed;
+      }
+      setBoundedCache(stableKey, fallback, FALLBACK_TTL_MS);
+      return fallback;
+    } catch (err) {
+      const failed: DailyFortune = {
+        ...fallback,
+        vibe:
+          err instanceof Error && err.message.includes("未配置")
+            ? "DeepSeek 未配置，请在 .env 中填写 API Key。"
+            : fallback.vibe,
+      };
+      if (!options?.refresh) {
+        setBoundedCache(stableKey, failed, FALLBACK_TTL_MS);
+      }
+      return failed;
+    } finally {
+      if (!options?.refresh) {
+        inFlight().delete(stableKey);
+      }
     }
-    return failed;
+  })();
+
+  if (!options?.refresh) {
+    inFlight().set(stableKey, task);
   }
+  return task;
 }
 
 export function parseFortuneMood(raw: string | null): FortuneMood {
@@ -177,4 +248,9 @@ export function parseFortuneMood(raw: string | null): FortuneMood {
     return raw;
   }
   return "luck";
+}
+
+export function clearFortuneCacheForTest(): void {
+  cache().clear();
+  inFlight().clear();
 }

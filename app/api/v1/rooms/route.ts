@@ -1,9 +1,17 @@
 import { apiError, apiOk, parseJson } from "@/lib/api";
 import { ROLES } from "@/lib/constants";
+import { enforceRateLimit } from "@/lib/rate-limit";
 import { store } from "@/lib/store";
 import { toPublicRoom } from "@/lib/serialize";
 
 export async function POST(request: Request) {
+  const limited = enforceRateLimit(request, {
+    scope: "rooms:create",
+    limit: 20,
+    windowMs: 60_000,
+  });
+  if (limited) return limited;
+
   const body = await parseJson<{
     max_players?: number;
     nickname?: string;

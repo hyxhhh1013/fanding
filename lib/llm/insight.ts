@@ -7,13 +7,59 @@ import {
 } from "./insight-prompt";
 import type { RevealInsight } from "./types";
 
+interface CacheEntry {
+  value: RevealInsight;
+  expiresAt: number;
+}
+
+const MAX_INSIGHT_CACHE = 300;
+const SUCCESS_TTL_MS = 2 * 60 * 60 * 1_000;
+const FALLBACK_TTL_MS = 30_000;
+
 const globalCache = globalThis as unknown as {
-  insightCache?: Map<string, RevealInsight>;
+  insightCacheV2?: Map<string, CacheEntry>;
+  insightInFlight?: Map<string, Promise<RevealInsight>>;
 };
 
-function cache(): Map<string, RevealInsight> {
-  if (!globalCache.insightCache) globalCache.insightCache = new Map();
-  return globalCache.insightCache;
+function cache(): Map<string, CacheEntry> {
+  if (!globalCache.insightCacheV2) globalCache.insightCacheV2 = new Map();
+  return globalCache.insightCacheV2;
+}
+
+function inFlight(): Map<string, Promise<RevealInsight>> {
+  if (!globalCache.insightInFlight) globalCache.insightInFlight = new Map();
+  return globalCache.insightInFlight;
+}
+
+function setBoundedCache(key: string, value: RevealInsight, ttlMs: number): void {
+  const map = cache();
+  const now = Date.now();
+  if (map.has(key)) map.delete(key);
+  if (map.size >= MAX_INSIGHT_CACHE) {
+    for (const [k, entry] of map) {
+      if (entry.expiresAt <= now) map.delete(k);
+    }
+    while (map.size >= MAX_INSIGHT_CACHE) {
+      const oldest = map.keys().next().value;
+      if (oldest === undefined) break;
+      map.delete(oldest);
+    }
+  }
+  map.set(key, { value, expiresAt: now + ttlMs });
+}
+
+function getCached(key: string): RevealInsight | null {
+  const map = cache();
+  const entry = map.get(key);
+  if (!entry) return null;
+  if (entry.expiresAt <= Date.now()) {
+    map.delete(key);
+    return null;
+  }
+  // Touch LRU order
+  map.delete(key);
+  map.set(key, entry);
+  return entry.value;
 }
 
 export function insightCacheKey(room: Room, reveal: RevealResult): string {
@@ -76,25 +122,52 @@ export async function getRevealInsight(room: Room): Promise<RevealInsight> {
   if (!reveal) throw new Error("还没有揭晓结果");
 
   const key = insightCacheKey(room, reveal);
-  const hit = cache().get(key);
+  const hit = getCached(key);
   if (hit) return hit;
+
+  const existing = inFlight().get(key);
+  if (existing) return existing;
 
   const fallback = buildFallbackInsight(room, reveal);
 
-  try {
-    const raw = await chatCompletion(
-      [
-        { role: "system", content: INSIGHT_SYSTEM_PROMPT },
-        { role: "user", content: buildInsightUserPrompt(room, reveal) },
-      ],
-      { maxTokens: 380, temperature: 0.65 },
-    );
-    const parsed = parseInsightJson(raw);
-    const insight = parsed ?? fallback;
-    cache().set(key, insight);
-    return insight;
-  } catch {
-    cache().set(key, fallback);
-    return fallback;
-  }
+  const task = (async (): Promise<RevealInsight> => {
+    try {
+      const raw = await chatCompletion(
+        [
+          { role: "system", content: INSIGHT_SYSTEM_PROMPT },
+          { role: "user", content: buildInsightUserPrompt(room, reveal) },
+        ],
+        { maxTokens: 380, temperature: 0.65 },
+      );
+      const parsed = parseInsightJson(raw);
+      if (parsed) {
+        setBoundedCache(key, parsed, SUCCESS_TTL_MS);
+        return parsed;
+      }
+      setBoundedCache(key, fallback, FALLBACK_TTL_MS);
+      return fallback;
+    } catch {
+      // Short TTL on transient LLM failure so later retries can recover
+      setBoundedCache(key, fallback, FALLBACK_TTL_MS);
+      return fallback;
+    } finally {
+      inFlight().delete(key);
+    }
+  })();
+
+  inFlight().set(key, task);
+  return task;
+}
+
+/** 揭晓瞬间异步预热 AI 洞察，消除翻牌后的转圈等待 */
+export function prewarmRevealInsight(room: Room): void {
+  if (!room.last_reveal) return;
+  void getRevealInsight(room).catch(() => {
+    // Fallback already handled inside getRevealInsight
+  });
+}
+
+export function clearInsightCacheForTest(): void {
+  cache().clear();
+  inFlight().clear();
 }
