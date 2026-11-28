@@ -1,0 +1,848 @@
+[
+  {
+    "id": "shop_c001",
+    "name": "丰泽食堂一楼·大锅菜蒸菜",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "canteen"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.2,
+    "note": "菜品品种最多，蒸菜+大锅菜集合，价格实惠，丰泽宿舍下楼即到"
+  },
+  {
+    "id": "shop_c002",
+    "name": "丰泽食堂二楼·煲仔饭盖码饭",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "canteen"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "时尚餐厅风格，蒸菜、煲仔饭、盖码饭，自助餐"
+  },
+  {
+    "id": "shop_c003",
+    "name": "丰泽食堂三楼·汁饱饱黄焖鸡酸菜鱼",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "hotpot", "canteen"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.5,
+    "note": "学生公认最好吃的酸菜鱼！瓦香鸡、麻辣烫、炸鸡汉堡、牛排意面也在三楼，12个档口"
+  },
+  {
+    "id": "shop_c004",
+    "name": "丰泽食堂·简餐厅",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["noodles", "rice", "canteen"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "水饺、粉面、盖码饭，丰泽超市旁"
+  },
+  {
+    "id": "shop_c005",
+    "name": "金岸食堂·隆江猪脚饭",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "canteen"], "walk_minutes": 8,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.5,
+    "note": "农大三大碗之一，马坡岭下传奇美食"
+  },
+  {
+    "id": "shop_c006",
+    "name": "金岸食堂·港式烧腊饭",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "canteen"], "walk_minutes": 8,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.4,
+    "note": "农大三大碗之二，深井烧腊强烈推荐，北门也有分店"
+  },
+  {
+    "id": "shop_c007",
+    "name": "金岸食堂·烤盘饭",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "canteen"], "walk_minutes": 8,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.3,
+    "note": "农大三大碗之三"
+  },
+  {
+    "id": "shop_c008",
+    "name": "金岸食堂二楼·中快自助餐",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "canteen"], "walk_minutes": 8,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.3,
+    "note": "30+菜品称重收费约10元吃饱，梅菜扣肉、小炒黄牛肉、口味牛蛙秒光"
+  },
+  {
+    "id": "shop_c009",
+    "name": "金岸食堂三楼·红烧猪脚甜酱鸭",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "canteen"], "walk_minutes": 8,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "三楼风味餐厅，红烧猪脚、甜酱鸭、鸡蛋火腿三明治、煎饼推荐"
+  },
+  {
+    "id": "shop_c010",
+    "name": "金岸食堂一楼·麻辣烫烤肉饭",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "snack", "canteen"], "walk_minutes": 8,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "麻辣烫、烤肉饭、荷叶饭、粉面一应俱全"
+  },
+  {
+    "id": "shop_c011",
+    "name": "金岸特色食堂·淮南牛肉汤",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["noodles", "fen", "canteen"], "walk_minutes": 8,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "汉堡、淮南牛肉汤、粉面、卤肉卷"
+  },
+  {
+    "id": "shop_c012",
+    "name": "金岸清真食堂·大盘鸡兰州拉面",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["noodles", "rice", "canteen"], "walk_minutes": 8,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "清真饮食，大盘鸡、兰州拉面"
+  },
+  {
+    "id": "shop_c013",
+    "name": "金岸食堂·水果捞",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["snack", "canteen"], "walk_minutes": 8,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 0.8,
+    "note": "酸奶水果捞，新鲜度一般，学生评价中等"
+  },
+  {
+    "id": "shop_c014",
+    "name": "芷兰二食堂·渔粉鸡爪档",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["fen", "canteen"], "walk_minutes": 3,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "渔粉和鸡爪是推荐必吃，芷兰园区最近"
+  },
+  {
+    "id": "shop_c015",
+    "name": "芷兰三食堂",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "fen", "canteen"], "walk_minutes": 3,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "2025年新开业，4680㎡/1412座，平价自选餐、现炒、水果捞、炸鸡卤味、地域风味"
+  },
+  {
+    "id": "shop_c016",
+    "name": "芷兰餐饮楼·特色小吃",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["snack", "fen", "canteen"], "walk_minutes": 3,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 0.9,
+    "note": "特色小吃、各式粉面，离大一新生最近"
+  },
+  {
+    "id": "shop_c017",
+    "name": "东湖食堂",
+    "price_band": "mid", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "canteen", "hotpot"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "美食自助、冒菜、包子烧卖，价格相对最贵，味道不错"
+  },
+  {
+    "id": "shop_c018",
+    "name": "细刚粉面馆",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["fen", "noodles"], "walk_minutes": 7,
+    "image_url": "https://p0.meituan.net/dpmerchantalbum/example_xigang.jpg",
+    "is_punishment_fallback": false, "weight": 1.6,
+    "note": "★农大粉王！22年老店，肉饼蒸蛋粉必点，只营业到12:30，滨河小区49栋。照片可在大众点评搜「细刚粉面馆」"
+  },
+  {
+    "id": "shop_h001",
+    "name": "红旗市场·涛涛生煎包",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["snack"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.2,
+    "note": "8元一笼，皮薄爆汁，铁锅现煎"
+  },
+  {
+    "id": "shop_h002",
+    "name": "红旗市场·花小小新疆炒米粉",
+    "price_band": "low", "spicy_level": 2, "distance_tier": "on_campus",
+    "tags": ["fen", "noodles"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "中辣过瘾，新疆风味，米粉软糯酱汁浓郁"
+  },
+  {
+    "id": "shop_h003",
+    "name": "红旗市场·黄焖鸡米饭",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "hotpot"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "人气高，经典黄焖鸡"
+  },
+  {
+    "id": "shop_h004",
+    "name": "红旗市场·来福蛙牛蛙辣锅",
+    "price_band": "mid", "spicy_level": 2, "distance_tier": "on_campus",
+    "tags": ["hotpot"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "牛蛙火锅，辣度较高"
+  },
+  {
+    "id": "shop_h005",
+    "name": "红旗市场·椒情匪浅香锅",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "hotpot"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "麻辣香锅，口碑不错"
+  },
+  {
+    "id": "shop_h006",
+    "name": "红旗市场·啵啵鱼铁板鱼",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "铁板鱼"
+  },
+  {
+    "id": "shop_h007",
+    "name": "红旗市场·她锅花雕醉鸡",
+    "price_band": "mid", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "hotpot"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "红旗市场9栋，花雕醉鸡"
+  },
+  {
+    "id": "shop_h008",
+    "name": "红旗市场·乡村锅巴饭",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "锅巴饭"
+  },
+  {
+    "id": "shop_h009",
+    "name": "红旗市场·坛坛香瓦罐汤",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "瓦罐汤+米饭，可喝汤可吃饭"
+  },
+  {
+    "id": "shop_h010",
+    "name": "红旗市场·妈妈菜馆",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "飘香鲫鱼招牌菜"
+  },
+  {
+    "id": "shop_h011",
+    "name": "红旗市场·宋记过桥米线",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["fen", "noodles"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "过桥米线，汤头鲜"
+  },
+  {
+    "id": "shop_h012",
+    "name": "红旗市场·五谷渔粉",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["fen"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "五谷杂粮粉，推荐款"
+  },
+  {
+    "id": "shop_h013",
+    "name": "红旗市场·武冈米粉",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["fen"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "老板热情实在，武冈风味"
+  },
+  {
+    "id": "shop_h014",
+    "name": "红旗市场·面根哥烤面筋",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["snack"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "3元一串，外酥里嫩，撒孜然辣椒能吃出肉香"
+  },
+  {
+    "id": "shop_h015",
+    "name": "红旗市场·绝味桥头排骨",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["snack"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "孜然+甘梅味，香酥脆"
+  },
+  {
+    "id": "shop_h016",
+    "name": "红旗市场·月亮馍",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["snack"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "分量超大"
+  },
+  {
+    "id": "shop_h017",
+    "name": "红旗市场·壹条傲腿",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["snack"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "青椒美乃滋酱，绝绝子"
+  },
+  {
+    "id": "shop_h018",
+    "name": "红旗市场·恰壹锅王嗲麻辣烫",
+    "price_band": "low", "spicy_level": 2, "distance_tier": "on_campus",
+    "tags": ["snack", "hotpot"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "红旗市场8栋，营业至22:00"
+  },
+  {
+    "id": "shop_h019",
+    "name": "红旗市场·杨家泡菜",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["snack"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "口碑老店，各类泡菜"
+  },
+  {
+    "id": "shop_h020",
+    "name": "红旗市场·金麦香蛋糕店",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["snack"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "现挤冰淇淋奶油泡芙，5种口味，蓝莓味最受欢迎"
+  },
+  {
+    "id": "shop_h021",
+    "name": "红旗市场·85℃ Tea",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["snack"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "双皮奶被公认农大最好吃"
+  },
+  {
+    "id": "shop_h022",
+    "name": "红旗市场·正新鸡排",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["snack"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 0.9,
+    "note": "连锁鸡排店"
+  },
+  {
+    "id": "shop_h023",
+    "name": "塔斯汀中国汉堡·农大店",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["snack"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "连锁汉堡，丰泽学生公寓旁"
+  },
+  {
+    "id": "shop_h024",
+    "name": "红旗市场·乐堡派中国汉堡",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["snack"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 0.9,
+    "note": "中国汉堡连锁"
+  },
+  {
+    "id": "shop_h025",
+    "name": "鸡柳大人·农大店",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["snack"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "人均¥11，空气年糕、香酥鸡柳人气单品"
+  },
+  {
+    "id": "shop_h026",
+    "name": "红旗市场·章鱼小丸子",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["snack"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "撒木鱼花，超正宗"
+  },
+  {
+    "id": "shop_h027",
+    "name": "红旗市场·脆皮年糕",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["snack"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "外焦里嫩，人气排队"
+  },
+  {
+    "id": "shop_d001",
+    "name": "壹双好手口味饭店",
+    "price_band": "high", "spicy_level": 2, "distance_tier": "dongmen",
+    "tags": ["rice", "hotpot"], "walk_minutes": 12,
+    "image_url": "https://p0.meituan.net/dpmerchantalbum/example_yishuang.jpg",
+    "is_punishment_fallback": false, "weight": 1.3,
+    "note": "★农大热门榜第1！远大二路734号，爆炒田鸡、炒捆鸡、砂锅虎皮凤爪，人均¥71，免费芝麻豆子茶。照片在大众点评搜「壹双好手」"
+  },
+  {
+    "id": "shop_d002",
+    "name": "小黎子家常菜",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["rice"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.3,
+    "note": "东湖小区4栋家庭小馆，香酥鸡¥24、宝塔片片鱼¥48，人均¥20-40，宿舍团建首选"
+  },
+  {
+    "id": "shop_d003",
+    "name": "丑小鸭热卤",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["rice", "snack"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.2,
+    "note": "东湖小区，荤素搭配，卤汁拌饭一绝，性价比超高"
+  },
+  {
+    "id": "shop_d004",
+    "name": "孟祥飞杭州小笼包",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "dongmen",
+    "tags": ["snack"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.3,
+    "note": "东湖小区排队王，芙蓉区包子好评榜第2，老面手工现包，10元管饱"
+  },
+  {
+    "id": "shop_d005",
+    "name": "常德津市米粉",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["fen"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "东湖小区进门右侧，正宗常德牛肉粉，早餐圣地"
+  },
+  {
+    "id": "shop_d006",
+    "name": "猪脑壳凉面·农大店",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["noodles", "snack"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "人均¥12，张家界凉面+红豆芋圆冰，生机创业街1栋"
+  },
+  {
+    "id": "shop_d007",
+    "name": "东湖小区·柳州螺蛳粉",
+    "price_band": "low", "spicy_level": 2, "distance_tier": "dongmen",
+    "tags": ["fen", "noodles"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.2,
+    "note": "15年老店！真田螺+猪棒骨熬汤，有汤版干捞版，加炸蛋/鸭脚"
+  },
+  {
+    "id": "shop_d008",
+    "name": "东湖小区·木桶饭",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["rice"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "10年老店，猛火炒码，辣椒炒肉、农家一碗香经典，十元出头"
+  },
+  {
+    "id": "shop_d009",
+    "name": "东湖小区·曼曼香锅巴饭",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["rice"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "锅巴饭，美味实惠速度快"
+  },
+  {
+    "id": "shop_d010",
+    "name": "东湖小区·东湖家菜馆",
+    "price_band": "mid", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["rice"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "东湖小区家常菜人气店"
+  },
+  {
+    "id": "shop_d011",
+    "name": "东湖小区·谢师傅烤鱼",
+    "price_band": "mid", "spicy_level": 2, "distance_tier": "dongmen",
+    "tags": ["rice", "hotpot"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "东湖小区口碑烤鱼"
+  },
+  {
+    "id": "shop_d012",
+    "name": "东湖小区·乐口福鲜肉粉",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "dongmen",
+    "tags": ["fen"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "筒子骨汤底，粉质丝滑"
+  },
+  {
+    "id": "shop_d013",
+    "name": "东湖小区·重庆面馆",
+    "price_band": "low", "spicy_level": 2, "distance_tier": "dongmen",
+    "tags": ["noodles"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "重庆风味面食"
+  },
+  {
+    "id": "shop_d014",
+    "name": "东湖小区·吴氏重庆鸡公煲",
+    "price_band": "low", "spicy_level": 2, "distance_tier": "dongmen",
+    "tags": ["rice", "hotpot"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "重庆鸡公煲，靠近公交站"
+  },
+  {
+    "id": "shop_d015",
+    "name": "东湖小区·正宗攸县米粉",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["fen"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "攸县风味米粉"
+  },
+  {
+    "id": "shop_d016",
+    "name": "东湖小区·老上海馄饨铺",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "dongmen",
+    "tags": ["snack", "noodles"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "神农路红旗市场旁，馄饨+水饺"
+  },
+  {
+    "id": "shop_d017",
+    "name": "东湖小区·老东北饺子",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "dongmen",
+    "tags": ["snack"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "东湖小区5号楼，东北风味手工饺子"
+  },
+  {
+    "id": "shop_d018",
+    "name": "东湖小区·福鼎肉片",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "dongmen",
+    "tags": ["snack"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "东湖小区5号楼，福建小吃"
+  },
+  {
+    "id": "shop_d019",
+    "name": "东湖小区·中国兰州拉面",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "dongmen",
+    "tags": ["noodles"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "东湖夜经济广场，东湖小区2栋"
+  },
+  {
+    "id": "shop_d020",
+    "name": "东湖小区·品香源过桥米线黄焖鸡",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["fen", "rice"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "东湖夜经济广场负1楼，米线+黄焖鸡"
+  },
+  {
+    "id": "shop_d021",
+    "name": "东湖小区·益阳麻辣烫",
+    "price_band": "low", "spicy_level": 2, "distance_tier": "dongmen",
+    "tags": ["snack", "hotpot"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "益阳风味麻辣烫"
+  },
+  {
+    "id": "shop_d022",
+    "name": "东湖小区·库堡螺蛳粉",
+    "price_band": "low", "spicy_level": 2, "distance_tier": "dongmen",
+    "tags": ["fen"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "螺蛳粉连锁品牌"
+  },
+  {
+    "id": "shop_d023",
+    "name": "唐兵兵面粉馆",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["fen", "noodles"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.3,
+    "note": "科教新村小区，17年老店，肝腰合炒盖码+酱汁牛肉粉是招牌"
+  },
+  {
+    "id": "shop_d024",
+    "name": "袁姐麻辣烫",
+    "price_band": "low", "spicy_level": 2, "distance_tier": "dongmen",
+    "tags": ["snack", "hotpot"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.2,
+    "note": "滨湖子弟小学斜对面，农大麻辣烫一绝"
+  },
+  {
+    "id": "shop_d025",
+    "name": "小李子炸炸炸",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["snack"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "鲜串现炸，牛肉五花当天现串，猪油拌粉+甜酒冲蛋"
+  },
+  {
+    "id": "shop_d026",
+    "name": "岳阳三毛烧烤",
+    "price_band": "mid", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["snack"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "校门口夜经济区，爆浆牛油、韭菜鸡蛋，深夜据点"
+  },
+  {
+    "id": "shop_d027",
+    "name": "东北锅包肉",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "dongmen",
+    "tags": ["snack", "rice"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.2,
+    "note": "东北小哥从摊做到店，现切现炸现炒料，酸甜酥脆"
+  },
+  {
+    "id": "shop_d028",
+    "name": "北京片皮烤鸭·农大店",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "dongmen",
+    "tags": ["rice", "snack"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.2,
+    "note": "10年老店，荷叶饼免费续，脆皮烤鸭饭，毕业生时代的眼泪"
+  },
+  {
+    "id": "shop_d029",
+    "name": "农大好椰糖水铺",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "dongmen",
+    "tags": ["snack"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.4,
+    "note": "★学生心中No.1糖水铺！芒果血糯米冰、木薯羹、杨枝甘露，纯手工，店里还有两只猫猫🐱。照片在小红书搜「农大好椰」"
+  },
+  {
+    "id": "shop_d030",
+    "name": "东湖小区·甜酒小丸子冲蛋",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "dongmen",
+    "tags": ["snack"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "5元一碗，小丸子软糯冲蛋滑嫩，冬天暖呼呼"
+  },
+  {
+    "id": "shop_d031",
+    "name": "东湖小区·好粥全面馆",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "dongmen",
+    "tags": ["noodles", "rice"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "东湖小区底商，粥品+面食"
+  },
+  {
+    "id": "shop_w001",
+    "name": "四哥餐馆",
+    "price_band": "low", "spicy_level": 2, "distance_tier": "walk_far",
+    "tags": ["rice"], "walk_minutes": 15,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.4,
+    "note": "★15年农大第一！衡阳小炒，醴陵小炒肉、麻辣鸡丁、小炒黄牛肉，30秒一道菜锅气十足。照片在网易/大众点评搜「农大四哥餐馆」"
+  },
+  {
+    "id": "shop_w002",
+    "name": "食在有鱼",
+    "price_band": "high", "spicy_level": 2, "distance_tier": "walk_far",
+    "tags": ["rice", "hotpot"], "walk_minutes": 15,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.2,
+    "note": "神仙鸡高压锅软烂入味，鱼杂生蚝煲，晚上常排队"
+  },
+  {
+    "id": "shop_w003",
+    "name": "樟树里老土菜·远大二路店",
+    "price_band": "high", "spicy_level": 2, "distance_tier": "walk_far",
+    "tags": ["rice"], "walk_minutes": 18,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "芙蓉区农家菜回头客第1，大炒黄牛肉、手剁肉丸汤、板栗红烧肉，人均¥57"
+  },
+  {
+    "id": "shop_w004",
+    "name": "七号湘·农科院店",
+    "price_band": "high", "spicy_level": 2, "distance_tier": "walk_far",
+    "tags": ["rice"], "walk_minutes": 18,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "远大二路红旗路口，七号馋嘴蛙、东安鸡，人均¥78，环境好适合宴请"
+  },
+  {
+    "id": "shop_w005",
+    "name": "常德老饭店",
+    "price_band": "mid", "spicy_level": 2, "distance_tier": "walk_far",
+    "tags": ["rice"], "walk_minutes": 15,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "马坡岭街道远大二路，常德风味，人均¥65"
+  },
+  {
+    "id": "shop_w006",
+    "name": "邵阳土菜馆",
+    "price_band": "mid", "spicy_level": 2, "distance_tier": "walk_far",
+    "tags": ["rice", "hotpot"], "walk_minutes": 15,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "砂锅牛腩烧牛筋、邵阳血浆鸭、香辣跳跳蛙，高性价比"
+  },
+  {
+    "id": "shop_x001",
+    "name": "生机创业街·香满居",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["rice"], "walk_minutes": 8,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "机电创业街，红烧鲫鱼推荐"
+  },
+  {
+    "id": "shop_x002",
+    "name": "生机创业街·正宗重庆杂酱面",
+    "price_band": "low", "spicy_level": 2, "distance_tier": "dongmen",
+    "tags": ["noodles"], "walk_minutes": 8,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "东湖小区3栋车库，重庆风味杂酱面"
+  },
+  {
+    "id": "shop_x003",
+    "name": "姚胖子粉店",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["fen"], "walk_minutes": 8,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "生物机电东湖校区食堂"
+  },
+  {
+    "id": "shop_x004",
+    "name": "小鸭霸王卤味",
+    "price_band": "low", "spicy_level": 2, "distance_tier": "dongmen",
+    "tags": ["snack"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.1,
+    "note": "生物机电四毛烧烤旁，毛豆一绝，下午4点出摊"
+  },
+  {
+    "id": "shop_x005",
+    "name": "桂林米粉·生机三食堂店",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["fen"], "walk_minutes": 8,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "科教路216号生物机电三食堂内"
+  },
+  {
+    "id": "shop_x006",
+    "name": "新润市场·刘一手烤鱼",
+    "price_band": "mid", "spicy_level": 2, "distance_tier": "dongmen",
+    "tags": ["rice", "hotpot"], "walk_minutes": 10,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "新润市场蜜蜂哥哥旁，口碑烤鱼"
+  },
+  {
+    "id": "shop_x007",
+    "name": "旺记烤肉·农大店",
+    "price_band": "mid", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["rice", "hotpot"], "walk_minutes": 12,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "农大附近人气烤肉"
+  },
+  {
+    "id": "shop_x008",
+    "name": "牛禧烤场自助烤肉",
+    "price_band": "mid", "spicy_level": 1, "distance_tier": "walk_far",
+    "tags": ["rice", "hotpot"], "walk_minutes": 15,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "农大附近人气烤肉自助"
+  },
+  {
+    "id": "shop_x009",
+    "name": "大嘴巴名吃·生物机电店",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "dongmen",
+    "tags": ["snack"], "walk_minutes": 8,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "红旗市场11栋，小吃"
+  },
+  {
+    "id": "shop_x010",
+    "name": "食时鲜餐馆·人民路店",
+    "price_band": "mid", "spicy_level": 1, "distance_tier": "walk_far",
+    "tags": ["rice"], "walk_minutes": 15,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 1.0,
+    "note": "芙蓉区红杉路，距西门425米，中餐馆"
+  },
+  {
+    "id": "shop_p001",
+    "name": "芷兰一食堂·打菜窗口",
+    "price_band": "low", "spicy_level": 1, "distance_tier": "on_campus",
+    "tags": ["rice", "canteen"], "walk_minutes": 3,
+    "image_url": null,
+    "is_punishment_fallback": true, "weight": 1.0,
+    "note": "学生公认最难吃：剩菜被投诉、价格高于金岸、荤菜加肉沫算6元、女生份量不到男生1/3。惩罚餐：既然你们这么挑，饭神送你们去芷兰一食堂"
+  },
+  {
+    "id": "shop_p002",
+    "name": "红旗市场·刘聋子粉店",
+    "price_band": "low", "spicy_level": 0, "distance_tier": "on_campus",
+    "tags": ["fen"], "walk_minutes": 5,
+    "image_url": null,
+    "is_punishment_fallback": false, "weight": 0.5,
+    "note": "虎扑评分2.0/10，学生公认难吃。备选惩罚餐"
+  }
+]
